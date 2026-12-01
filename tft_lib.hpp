@@ -14,7 +14,7 @@ enum class DC_MODE_t : uint8_t{
         DATA = uint8_t(PARAMS)
     };
 
-enum class COLOR_3B_t : uint8_t{
+enum class COLOR_t : uint8_t{
         BLACK = 0,
         RED,
         GREEN,
@@ -27,26 +27,47 @@ enum class COLOR_3B_t : uint8_t{
         CNT
     };
 
-struct __attribute__((packed)) COLOR_PAC_3B_t{
-    uint8_t r0 :1 = 0;
-    uint8_t g0 :1 = 0;
-    uint8_t b0 :1 = 0;
-    uint8_t r :1 = 0;
-    uint8_t g :1 = 0;
-    uint8_t b :1 = 0;
-    
+
+union COLOR_3B_t{
+    struct __attribute__((packed)) {
+    uint8_t r:1;
+    uint8_t g:1;
+    uint8_t b:1;
+    } bits;
+    uint8_t rawByte = 0;
 };
 
-static constexpr COLOR_PAC_3B_t COLORS_3B_PAR[uint8_t(COLOR_3B_t::CNT)] = {
-        [uint8_t(COLOR_3B_t::BLACK)] = {0,0,0,0,0,0},
-        [uint8_t(COLOR_3B_t::RED)] = {0,0,0,1,0,0},
-        [uint8_t(COLOR_3B_t::GREEN)] = {0,0,0,0,1,0},
-        [uint8_t(COLOR_3B_t::BLUE)] = {0,0,0,0,0,1},
-        [uint8_t(COLOR_3B_t::YELLOW)] = {0,0,0,0,1,1},
-        [uint8_t(COLOR_3B_t::CYAN)] = {0,0,0,1,1,0},
-        [uint8_t(COLOR_3B_t::MAGENTA)] = {0,0,0,1,0,1},
-        [uint8_t(COLOR_3B_t::WHITE)] = {0,0,0,1,1,1},
+
+union COLOR_PAC_3B_t{
+    struct __attribute__((packed)) {
+    uint8_t pix1 : 3;
+    uint8_t pix2 : 3;
+    const uint8_t plag :2 = 0;
+    } bits;
+    uint8_t rawByte = 0;
+};
+
+static constexpr COLOR_3B_t COLORS_3B_PAR[uint8_t(COLOR_t::CNT)] = {
+        [uint8_t(COLOR_t::BLACK)] = {.bits{0,0,0}},
+        [uint8_t(COLOR_t::RED)] = {.bits{1,0,0}},
+        [uint8_t(COLOR_t::GREEN)] = {.bits{0,1,0}},
+        [uint8_t(COLOR_t::BLUE)] = {.bits{0,0,1}},
+        [uint8_t(COLOR_t::YELLOW)] = {.bits{0,1,1,}},
+        [uint8_t(COLOR_t::CYAN)] = {.bits{1,1,0,}},
+        [uint8_t(COLOR_t::MAGENTA)] = {.bits{1,0,1,}},
+        [uint8_t(COLOR_t::WHITE)] = {.bits{1,1,1}},
     };
+
+// static constexpr COLOR_PAC_3B_t COLORS_3B_PAR[uint8_t(COLOR_t::CNT)] = {
+//         [uint8_t(COLOR_t::BLACK)] = {.bits{0,0,0,0,0,0}},
+//         [uint8_t(COLOR_t::RED)] = {.bits{1,0,0,1,0,0}},
+//         [uint8_t(COLOR_t::GREEN)] = {.bits{0,1,0,0,1,0}},
+//         [uint8_t(COLOR_t::BLUE)] = {.bits{0,0,1,0,0,1}},
+//         [uint8_t(COLOR_t::YELLOW)] = {.bits{0,1,1,0,1,1}},
+//         [uint8_t(COLOR_t::CYAN)] = {.bits{1,1,0,1,1,0}},
+//         [uint8_t(COLOR_t::MAGENTA)] = {.bits{1,0,1,1,0,1}},
+//         [uint8_t(COLOR_t::WHITE)] = {.bits{1,1,1,1,1,1}},
+//     };
 
 class TFT_ILI9488{
 public:
