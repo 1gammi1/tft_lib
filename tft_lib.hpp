@@ -86,6 +86,7 @@ public:
     void TFT_Init();
     // заливка цветом
     void TFT_FillScreen(const COLOR_PAC_3B_t color_pac);
+    void TFT_Draw_Specture(const uint8_t* Spect_data);
 
     enum class CMD: uint8_t{
         RESET_SW = 0,

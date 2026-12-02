@@ -124,3 +124,24 @@ void TFT_ILI9488::TFT_FillScreen(const COLOR_PAC_3B_t color_pac){
     }
     tft_cs(1);
 }
+
+void TFT_ILI9488::TFT_Draw_Specture(const uint8_t* Spect_data){
+    const uint16_t X0 = 0;
+    const uint16_t X1 = 255;
+    const uint16_t Y0 = 0;
+    const uint16_t Y1 = 255;
+
+    TFT_SetAddressWindow(X0, Y0, X1, Y1);
+    uint32_t remaining_pixels = (X1 - X0) * (Y1 - Y0);
+    tft_cs(0);
+    tft_dc(DC_MODE_t::DATA);
+    while (remaining_pixels > 0){
+        uint16_t pixels = remaining_pixels > 256 ? 256 : remaining_pixels;
+
+        spi_transmit(Spect_data, pixels);
+
+        remaining_pixels -= pixels;
+    }
+    tft_cs(1);
+
+}
